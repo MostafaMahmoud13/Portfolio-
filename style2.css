@@ -1,0 +1,508 @@
+/* ==========================================================================
+   PREMIUM EXECUTIVE RESUME DESIGN SYSTEM
+   Inspired by Apple, OpenAI, and Stripe Design Languages
+   ========================================================================== */
+
+/* --- Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* --- Design Tokens & CSS Variables --- */
+:root {
+    --bg-primary: #FFFFFF;
+    --text-primary: #0A0A0A;
+    --text-secondary: #4A4A4A;
+    --text-tertiary: #86868B;
+    --accent-gold: #C9A84C;
+    --accent-gold-light: rgba(201, 168, 76, 0.1);
+    --border-color: #E5E5E7;
+    --max-width: 900px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Reset & Core Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    background-color: #FBFBFD;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Container Frame (Web View) --- */
+.resume-container {
+    background: var(--bg-primary);
+    width: 100%;
+    max-width: var(--max-width);
+    min-height: 297mm; /* Standard A4 Aspect Proportions */
+    padding: 5rem 4.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+    position: relative;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* --- Subtle Decorative Luxury Line --- */
+.resume-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent-gold) 50%, var(--text-primary) 100%);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & UTILITIES
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    ;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:4px
+}
+
+p {
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    
+}
+
+p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-transform:uppercase;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:4px
+}
+
+.text-gold {
+    color: var(--accent-gold);
+    
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+
+.resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.header-left .name {
+    font-family: var(--font-serif);
+    font-size: 3.2rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+}
+
+.header-left .titles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+}
+
+.header-left .title-tag {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.header-left .title-tag:not(:last-child)::after {
+    content: '•';
+    margin-left: 0.75rem;
+    color: var(--accent-gold);
+}
+
+.header-right .meta-contact {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.meta-item {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+}
+
+.meta-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+    margin-right: 0.5rem;
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE (GRID / FLEX)
+   ========================================================================== */
+
+.resume-section {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+}
+
+.section-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    color: var(--text-primary);
+    position: relative;
+    padding-top: 0.2rem;
+}
+
+.section-label::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 1px;
+    background-color: var(--accent-gold);
+    display: none; /* Can be toggled on if desired */
+}
+
+.section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ==========================================================================
+   SPECIFIC SECTIONS BLOCK STYLING
+   ========================================================================== */
+
+/* --- Executive Summary --- */
+.summary-text {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    text-align: justify;
+}
+
+/* --- Core Skills --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2.5rem;
+}
+
+.skill-category h4 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-bottom: 0.25rem;
+}
+
+.skill-tags {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* --- Experience & Education Blocks --- */
+.experience-block, .education-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.block-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.block-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.block-timeline {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.block-description-list {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.block-description-list li {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 1.25rem;
+}
+
+.block-description-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+}
+
+/* --- Featured Projects --- */
+.projects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.project-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    background-color: #FAFAFA;
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover {
+    border-color: var(--text-primary);
+    background-color: #FFFFFF;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+}
+
+.project-info {
+    max-width: 75%;
+}
+
+.project-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.project-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+/* Premium Button Styling */
+.btn-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: var(--transition-smooth);
+}
+
+.btn-demo:hover {
+    color: #FFFFFF;
+    background-color: var(--text-primary);
+}
+
+/* --- Languages --- */
+.languages-list {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.language-item {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (BREAKPOINTS)
+   ========================================================================== */
+
+@media (max-width: 850px) {
+    body {
+        padding: 2rem 1rem;
+    }
+    .resume-container {
+        padding: 3.5rem 2.5rem;
+    }
+    .resume-section {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+    }
+    .section-label {
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .resume-header {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .header-right .meta-contact {
+        text-align: left;
+    }
+    .header-left .name {
+        font-size: 2.5rem;
+    }
+    .project-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+    }
+    .project-info {
+        max-width: 100%;
+    }
+    .btn-demo {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   PRINT OPTIMIZATION SYSTEM (A4 Exact)
+   ========================================================================== */
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 15mm 15mm 15mm 15mm;
+    }
+
+    html, body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 13px; /* Slightly tighter text base for crisp crisp formatting */
+    }
+
+    body {
+        padding: 0;
+        display: block;
+    }
+
+    .resume-container {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .resume-container::before {
+        height: 2px; /* Maintain subtle elegance on crisp paper headers */
+    }
+
+    .resume-header {
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .resume-section {
+        grid-template-columns: 160px 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2.2rem;
+        page-break-inside: avoid;
+    }
+
+    .summary-text {
+        font-size: 1rem;
+    }
+
+    .project-card {
+        background-color: #FFFFFF;
+        page-break-inside: avoid;
+        padding: 0.75rem 0;
+        border: none;
+        border-bottom: 1px dashed var(--border-color);
+    }
+    
+    .project-card:last-child {
+        border-bottom: none;
+    }
+
+    .btn-demo {
+        display: none; /* Hide interactive UI links on hard copies */
+    }
+    
+    .project-info {
+        max-width: 100%;
+    }
+
+    /* Print URL reveals next to project descriptions */
+    .project-desc::after {
+        content: " (" attr(data-url) ")";
+        font-size: 0.8rem;
+        color: #555555;
+        font-family: monospace;
+    }
+}
+/* style.css */
+@page { size:A4; margin:12mm; }
+:root{
+ --bg:#fff;--fg:#111;--muted:#555;--gold:#b08d57;--line:#ddd;
+}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Arial,sans-serif;background:#f5f5f5;color:var(--fg)}
+.resume{width:210mm;min-height:297mm;margin:auto;background:#fff;padding:14mm}
+h1{margin:0;font-size:30px}h2{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:4px}
+.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
+.title{color:#444}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul{margin:6px 0;padding-left:18px}.projects li{margin-bottom:4px}
+.small{font-size:12px;color:#555}
+@media print{body{background:#fff}.resume{margin:0;width:auto;min-height:auto;padding:0}}
